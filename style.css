@@ -1,0 +1,66 @@
+:root {
+      --gold: #ffd36a;
+      --gold-deep: #d99a22;
+      --red: #76151c;
+      --cream: #fff4d9;
+      --ink: #2b1110;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Georgia, 'Times New Roman', serif; color: var(--cream);
+      background: radial-gradient(circle at 50% 0%, #8e2820 0, #3c1014 42%, #17090d 100%);
+    }
+    .topbar {
+      text-align: center; padding: 11px 16px; color: #35120c;
+      background: linear-gradient(90deg, #e7a52c, #ffe7a2, #e7a52c);
+      font: 700 12px/1.4 Arial, sans-serif; letter-spacing: 2px;
+    }
+    header { display:flex; justify-content:space-between; align-items:center; gap:16px; max-width:1120px; margin:auto; padding:24px 22px; }
+    .brand { color:var(--gold); font-size:25px; font-weight:bold; letter-spacing:1px; }
+    nav { display:flex; gap:22px; flex-wrap:wrap; }
+    nav a { color:#ffe9bf; text-decoration:none; font:14px Arial,sans-serif; }
+    nav a:hover { color:var(--gold); }
+    .hero {
+      min-height: 650px; display:grid; place-items:center; text-align:center; padding:70px 20px 90px;
+      position:relative; overflow:hidden; isolation:isolate;
+      background: linear-gradient(180deg, rgba(30,7,12,.12), rgba(30,7,12,.45)),
+      radial-gradient(ellipse at 50% 95%, rgba(255,173,46,.22), transparent 50%);
+    }
+    .hero:before, .hero:after {
+      content:"✦  ·  ✧  ·  ✦"; position:absolute; color:#ffcf62; opacity:.6;
+      font-size:30px; letter-spacing:22px; animation: drift 8s ease-in-out infinite alternate; z-index:-1;
+    }
+    .hero:before { top:18%; left:-4%; transform:rotate(-18deg); }
+    .hero:after { bottom:20%; right:-8%; transform:rotate(18deg); }
+    @keyframes drift { to { transform:translateY(-18px) rotate(8deg); opacity:1; } }
+    .eyebrow { color:var(--gold); letter-spacing:5px; font:700 12px Arial,sans-serif; }
+    h1 { font-size:clamp(48px, 9vw, 94px); line-height:.98; margin:20px 0; color:#ffe5a0; text-shadow:0 5px 28px #ff9c2b66; }
+    .subtitle { max-width:650px; margin:0 auto 30px; color:#ffe8d0; font:17px/1.7 Arial,sans-serif; }
+    .offer { display:inline-block; padding:16px 28px; border:1px solid var(--gold); border-radius:8px; background:linear-gradient(135deg,#9d2524,#5a1118); box-shadow:0 12px 35px #0006; }
+    .offer strong { display:block; color:var(--gold); font:800 clamp(30px,5vw,48px) Arial,sans-serif; }
+    .offer span { display:block; margin-top:7px; font:700 12px Arial,sans-serif; letter-spacing:2px; }
+    .gift { margin:22px 0 28px; font-size:18px; color:#ffe8b4; }
+    .btn { display:inline-block; border:0; border-radius:30px; padding:15px 28px; background:linear-gradient(90deg,#ffd36a,#fff0b7); color:#4a1711; font:700 14px Arial,sans-serif; text-decoration:none; cursor:pointer; box-shadow:0 7px 20px #0004; transition:transform .2s; }
+    .btn:hover { transform:translateY(-3px); }
+    section { max-width:1120px; margin:auto; padding:65px 22px; }
+    .section-title { text-align:center; color:var(--gold); font-size:38px; margin:0 0 12px; }
+    .section-intro { text-align:center; color:#f5d9c1; font:15px/1.7 Arial,sans-serif; margin:0 auto 34px; max-width:650px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { padding:28px 20px; text-align:center; border:1px solid #d89e4c66; border-radius:14px; background:linear-gradient(145deg,#651a20aa,#2a1016); }
+    .card .emoji { font-size:42px; }
+    .card h3 { color:#ffdc8c; font-size:23px; margin:15px 0 9px; }
+    .card p { color:#f1d9c8; font:14px/1.6 Arial,sans-serif; margin:0; }
+    .gift-banner { margin:10px 22px 70px; padding:38px 22px; text-align:center; border-radius:18px; border:1px solid #e8b95e; background:linear-gradient(110deg,#7e1b21,#3a1118); }
+    .gift-banner h2 { color:var(--gold); font-size:34px; margin:0 0 10px; }
+    .gift-banner p { font:15px/1.7 Arial,sans-serif; color:#ffe8d0; }
+    footer { text-align:center; padding:26px 18px; color:#d9b9a3; border-top:1px solid #ffffff20; font:12px/1.7 Arial,sans-serif; }
+    #toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); opacity:0; pointer-events:none; background:#ffe5a0; color:#3b1710; padding:13px 20px; border-radius:9px; font:14px Arial,sans-serif; transition:.25s; box-shadow:0 8px 25px #0008; }
+    #toast.show { opacity:1; transform:translate(-50%,0); }
+    @media(max-width:720px) {
+      header { flex-direction:column; }
+      nav { justify-content:center; gap:14px; }
+      .hero { min-height:600px; }
+      .cards { grid-template-columns:1fr; }
+      .section-title { font-size:31px; }
+    }
